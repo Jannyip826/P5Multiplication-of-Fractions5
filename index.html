@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#eef5ff">
+<title>五年級數學闖關樂園｜分數乘法（七關完整版）</title>
+<style>
+:root {
+  --ink: #20304a;
+  --muted: #64748b;
+  --blue: #2864c7;
+  --blue2: #eaf2ff;
+  --green: #16845b;
+  --red: #c24141;
+  --paper: #ffffff;
+  --bg: #eef4fb;
+}
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+html {
+  min-height: 100%;
+  background: var(--bg);
+}
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Hiragino Sans GB", "Microsoft JhengHei", sans-serif;
+  color: var(--ink);
+  background: linear-gradient(145deg, #eef5ff, #f9f7ef);
+  min-height: 100vh;
+}
+button, input {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-appearance: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+input {
+  -webkit-appearance: none;
+}
+.wrap {
+  width: 100%;
+  max-width: 940px;
+  margin: 0 auto;
+  padding: 20px 16px;
+}
+header {
+  text-align: center;
+  padding: 12px 8px 20px;
+}
+h1 {
+  font-size: 32px;
+  margin: 4px 0 8px;
+  color: #234c8a;
+}
+header p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+}
+.status-banner {
+  padding: 12px 16px;
+  border-radius: 12px;
+  margin-bottom: 14px;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  background: #fff1f1;
+  color: #9b1c1c;
+  border: 1.5px solid #f5c2c2;
+}
+.status-banner.ready {
+  background: #eefbf5;
+  color: #166534;
+  border-color: #bbf7d0;
+}
+.panel {
+  background: var(--paper);
+  border: 1px solid #e1e9f4;
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 10px 28px rgba(41, 71, 107, 0.08);
+}
+.levels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 18px 0;
+}
+.level {
+  display: block;
+  width: 100%;
+  border: 2px solid #d9e5f5;
+  border-radius: 18px;
+  background: #f9fbff;
+  padding: 16px 18px;
+  text-align: left;
+  color: var(--ink);
+  min-height: 106px;
+}
+.level strong {
+  display: block;
+  font-size: 19px;
+  margin: 2px 0 6px;
+  color: #1e4480;
+  pointer-events: none;
+}
+.level span {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.45;
+  pointer-events: none;
+}
+.level .tag {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: #e6f0ff;
+  color: #2457a5;
+  pointer-events: none;
+}
+.level .tag.step {
+  background: #fff3d6;
+  color: #996300;
+}
+.level:active, .level:hover {
+  border-color: var(--blue);
+  background: var(--blue2);
+}
+.level.wide {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, #f8fbff, #f4f8ff);
+  border-color: #c9dcf7;
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.pill {
+  background: var(--blue2);
+  color: #2457a5;
+  border-radius: 99px;
+  padding: 8px 13px;
+  font-weight: 700;
+  font-size: 14px;
+}
+.progress {
+  height: 10px;
+  background: #e9eef6;
+  border-radius: 99px;
+  overflow: hidden;
+  margin: 12px 0 22px;
+}
+.progress > div {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #4385e5, #54b89b);
+  transition: width 0.25s;
+}
+.qcount {
+  text-align: center;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 15px;
+}
+.question {
+  text-align: center;
+  padding: 22px 8px 14px;
+}
+.mathline {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  font-size: 44px;
+  font-weight: 700;
+  color: #213f70;
+  min-height: 92px;
+  flex-wrap: wrap;
+}
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  line-height: 1.08;
+  font-size: 0.76em;
+  min-width: 1.15em;
+}
+.frac .num {
+  border-bottom: 2.5px solid currentColor;
+  padding: 0 0.18em 0.12em;
+}
+.frac .den {
+  padding: 0.12em 0.18em 0;
+}
+.mixed {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.13em;
+}
+.stepBox {
+  max-width: 680px;
+  margin: 0 auto 18px;
+  padding: 16px 14px;
+  background: #f8fbff;
+  border: 1.5px solid #dce7f7;
+  border-radius: 18px;
+  text-align: center;
+}
+.stepBox.done {
+  background: #f2fbf7;
+  border-color: #bce3d2;
+}
+.stepBadge {
+  display: inline-block;
+  background: #2864c7;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 99px;
+  margin-bottom: 12px;
+}
+.stepBox.done .stepBadge {
+  background: var(--green);
+}
+.stepExpr {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 32px;
+  font-weight: 700;
+  color: #213f70;
+  flex-wrap: wrap;
+}
+.answerArea {
+  max-width: 480px;
+  margin: 0 auto;
+  text-align: center;
+}
+.answerArea label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.answerInputs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.eqSign {
+  font-size: 34px;
+  font-weight: 800;
+  color: #213f70;
+  line-height: 1;
+  padding-right: 2px;
+}
+.answerInputs input, .stepExpr input {
+  width: 92px;
+  max-width: 25vw;
+  padding: 9px 6px;
+  border: 2px solid #cbd8e9;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 22px;
+  color: var(--ink);
+  background: #fff;
+  outline: none;
+}
+.answerInputs input:focus, .stepExpr input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(40, 100, 199, 0.12);
+}
+.answerInputs input:disabled, .stepExpr input:disabled {
+  background: #eef3f9;
+  color: #3c4d66;
+  border-color: #d4dfee;
+}
+.stepExpr input.wrong {
+  border-color: var(--red);
+  background: #fff5f5;
+}
+.answerInputs .whole {
+  width: 82px;
+  height: 60px;
+}
+.answerFraction {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+  width: 92px;
+}
+.stepExpr .answerFraction {
+  width: 82px;
+}
+.answerFraction input {
+  width: 100%;
+  max-width: none;
+}
+.answerFractionLine {
+  height: 3px;
+  background: #213f70;
+  border-radius: 2px;
+  margin: 0 2px;
+}
+.smallnote {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 14px 0 0;
+  line-height: 1.5;
+}
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+.primary, .secondary {
+  border: 0;
+  border-radius: 13px;
+  padding: 13px 24px;
+  font-weight: 700;
+  font-size: 17px;
+  min-height: 48px;
+}
+.primary {
+  background: var(--blue);
+  color: white;
+  box-shadow: 0 4px 10px rgba(40, 100, 199, 0.22);
+}
+.secondary {
+  background: #edf2f8;
+  color: #43536b;
+}
+.feedback {
+  min-height: 34px;
+  text-align: center;
+  font-weight: 700;
+  margin: 16px 0 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.feedback.good {
+  color: var(--green);
+}
+.feedback.bad {
+  color: var(--red);
+}
+.stars {
+  font-size: 22px;
+  letter-spacing: 3px;
+  color: #e0a526;
+}
+.hidden {
+  display: none !important;
+}
+.result {
+  text-align: center;
+  padding: 25px 8px;
+}
+.result h2 {
+  font-size: 30px;
+  color: #2457a5;
+}
+.result .score {
+  font-size: 48px;
+  font-weight: 800;
+  color: var(--green);
+  margin: 10px;
+}
+footer {
+  text-align: center;
+  color: #8a97a9;
+  font-size: 12px;
+  padding: 20px 8px;
+}
+@media (max-width: 600px) {
+  h1 { font-size: 26px; }
+  .panel { padding: 18px; border-radius: 19px; }
+  .levels { grid-template-columns: 1fr; }
+  .level { min-height: auto; }
+  .mathline { font-size: 34px; min-height: 80px; gap: 10px; }
+  .stepExpr { font-size: 26px; gap: 8px; }
+  .answerInputs input, .stepExpr input { font-size: 19px; padding: 8px 4px; }
+  .stepExpr .answerFraction { width: 70px; }
+  .topbar { justify-content: center; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="stars">★ ★ ★</div><h1>五年級數學闖關樂園</h1><p>分數乘法 · 動動腦筋，逐關挑戰！</p></header>
+
+<div id="jsStatus" class="status-banner">⚠️ 目前的開啟方式封鎖了遊戲程式！請點擊右上角「分享」按鈕，選擇「在 Safari 中打開」或「用 Chrome 打開」。</div>
+
+<main class="panel">
+<section id="home">
+<h2 style="margin:0 0 6px">選擇挑戰關卡</h2>
+<p style="color:var(--muted);margin-top:0">每關先做 10 題（題型完全隨機，題目分數皆為最簡分數）；答錯需改正並會自動加題，答對才可前進。</p>
+<div class="levels" id="levelList">
+  <button type="button" class="level" data-lv="1">
+    <strong>第一關｜整數 × 真分數</strong>
+    <span>整數乘真分數，或真分數乘整數</span>
+    <span class="tag">直接計算</span>
+  </button>
+  <button type="button" class="level" data-lv="2">
+    <strong>第二關｜整數 × 帶分數</strong>
+    <span>整數乘帶分數，或帶分數乘整數</span>
+    <span class="tag step">需寫步驟：化為假分數</span>
+  </button>
+  <button type="button" class="level" data-lv="3">
+    <strong>第三關｜真分數 × 真分數</strong>
+    <span>兩個最簡真分數相乘</span>
+    <span class="tag">直接計算</span>
+  </button>
+  <button type="button" class="level" data-lv="4">
+    <strong>第四關｜真分數 × 帶分數</strong>
+    <span>真分數乘帶分數，或帶分數乘真分數</span>
+    <span class="tag step">需寫步驟：化為假分數</span>
+  </button>
+  <button type="button" class="level" data-lv="5">
+    <strong>第五關｜帶分數 × 帶分數</strong>
+    <span>兩個帶分數相乘，先全部化為假分數</span>
+    <span class="tag step">需寫步驟：化為假分數</span>
+  </button>
+  <button type="button" class="level" data-lv="6">
+    <strong>第六關｜真分數連乘法</strong>
+    <span>真分數 × 真分數 × 真分數</span>
+    <span class="tag">直接計算</span>
+  </button>
+  <button type="button" class="level wide" data-lv="7">
+    <strong>第七關｜分數連乘法大挑戰</strong>
+    <span>隨機均出：真分數 × 真分數 × 帶分數、真分數 × 帶分數 × 帶分數、帶分數 × 帶分數 × 帶分數，或含有整數的連乘法</span>
+    <span class="tag step">需寫步驟：化為假分數</span>
+  </button>
+</div>
+</section>
+
+<section id="quiz" class="hidden">
+<div class="topbar">
+  <span class="pill" id="levelName">第一關</span>
+  <span class="pill" id="scoreTag">答對 0 題</span>
+  <button type="button" class="secondary" id="homeBtn" style="padding:8px 14px;min-height:38px;font-size:14px">返回選關</button>
+</div>
+<div class="qcount" id="qcount">第 1 題／共 10 題</div>
+<div class="progress"><div id="bar"></div></div>
+<div class="question"><div class="mathline" id="problem"></div></div>
+
+<div id="step1Box" class="stepBox hidden">
+  <div class="stepBadge" id="step1Badge">步驟一：先將帶分數化為假分數</div>
+  <div class="stepExpr" id="step1Expr"></div>
+</div>
+
+<div id="finalAnswerArea" class="answerArea">
+  <label id="finalLabel">請輸入最簡分數或帶分數答案</label>
+  <div class="answerInputs">
+    <span class="eqSign" aria-hidden="true">=</span>
+    <input id="whole" class="whole" type="text" inputmode="numeric" pattern="[0-9]*" aria-label="整數部分" placeholder="整數">
+    <div class="answerFraction">
+      <input id="num" type="text" inputmode="numeric" pattern="[0-9]*" aria-label="分子" placeholder="分子">
+      <div class="answerFractionLine"></div>
+      <input id="den" type="text" inputmode="numeric" pattern="[0-9]*" aria-label="分母" placeholder="分母">
+    </div>
+  </div>
+  <p class="smallnote" id="inputHint">提示：若答案為真分數，整數欄請留空；若答案為整數，只填整數欄即可。</p>
+</div>
+
+<div class="actions">
+  <button type="button" class="primary" id="checkBtn">提交答案</button>
+  <button type="button" class="secondary hidden" id="nextBtn">下一題</button>
+</div>
+<div class="feedback" id="feedback" aria-live="polite"></div>
+</section>
+
+<section id="finish" class="hidden result">
+  <div class="stars">★ ★ ★</div>
+  <h2>恭喜完成！</h2>
+  <div class="score" id="finalScore">10 / 10</div>
+  <p id="finishText">你成功完成本關挑戰！</p>
+  <div class="actions">
+    <button type="button" class="primary" id="againBtn">再挑戰一次</button>
+    <button type="button" class="secondary" id="chooseBtn">選擇其他關卡</button>
+  </div>
+</section>
+</main>
+<footer>適合五年級學生 · 支援電腦、平板及手機</footer>
+</div>
+
+<script>
+(function() {
+  var statusEl = document.getElementById('jsStatus');
+  if (statusEl) {
+    statusEl.textContent = '✅ 遊戲已就緒，請直接點擊下方關卡開始！';
+    statusEl.className = 'status-banner ready';
+    setTimeout(function() {
+      statusEl.style.display = 'none';
+    }, 2500);
+  }
+
+  function $(id) {
+    return document.getElementById(id);
+  }
+
+  var LEVEL_META = {
+    1: {name: '第一關｜整數 × 真分數', needsStep: false},
+    2: {name: '第二關｜整數 × 帶分數', needsStep: true},
+    3: {name: '第三關｜真分數 × 真分數', needsStep: false},
+    4: {name: '第四關｜真分數 × 帶分數', needsStep: true},
+    5: {name: '第五關｜帶分數 × 帶分數', needsStep: true},
+    6: {name: '第六關｜真分數連乘法', needsStep: false},
+    7: {name: '第七關｜分數連乘法大挑戰', needsStep: true}
+  };
+
+  var level = 1;
+  var questions = [];
+  var qIndex = 0;
+  var correct = 0;
+  var extra = 0;
+  var answered = false;
+  var wrongCount = 0;
+  var hadMistake = false;
+  var step = 2;
+
+  function gcd(a, b) {
+    a = Math.abs(a);
+    b = Math.abs(b);
+    while (b) {
+      var t = a % b;
+      a = b;
+      b = t;
+    }
+    return a || 1;
+  }
+
+  function simplify(n, d) {
+    var g = gcd(n, d);
+    return {n: n / g, d: d / g};
+  }
+
+  function rand(a, b) {
+    return Math.floor(Math.random() * (b - a + 1)) + a;
+  }
+
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i];
+      a[i] = a[j];
+      a[j] = tmp;
+    }
+    return a;
+  }
+
+  function fracHTML(n, d) {
+    return '<span class="frac"><span class="num">' + n + '</span><span class="den">' + d + '</span></span>';
+  }
+  function integerHTML(n) {
+    return '<span>' + n + '</span>';
+  }
+  function mixedHTML(w, r, d) {
+    return '<span class="mixed"><span>' + w + '</span>' + fracHTML(r, d) + '</span>';
+  }
+
+  function makeInt(min, max) {
+    return {type: 'int', n: rand(min, max), d: 1};
+  }
+  function makeProperFrac(maxDen) {
+    var den, num;
+    do {
+      den = rand(2, maxDen);
+      num = rand(1, den - 1);
+    } while (gcd(num, den) !== 1);
+    return {type: 'frac', n: num, d: den};
+  }
+  function makeMixed(maxWhole, maxDen) {
+    var den, num;
+    do {
+      den = rand(2, maxDen);
+      num = rand(1, den - 1);
+    } while (gcd(num, den) !== 1);
+    var whole = rand(1, maxWhole);
+    return {type: 'mixed', whole: whole, rem: num, n: whole * den + num, d: den};
+  }
+
+  function pickLevel7Pattern() {
+    var group = rand(1, 4);
+    var pattern;
+    if (group === 1) pattern = ['frac', 'frac', 'mixed'];
+    else if (group === 2) pattern = ['frac', 'mixed', 'mixed'];
+    else if (group === 3) pattern = ['mixed', 'mixed', 'mixed'];
+    else pattern = Math.random() < 0.5 ? ['int', 'frac', 'mixed'] : ['int', 'mixed', 'mixed'];
+    return shuffle(pattern);
+  }
+
+  function makeQuestion(lv, forcedPattern) {
+    var wantReduce = Math.random() < 0.72;
+    var terms, productN, productD, tries = 0;
+    var maxSimpDen = lv >= 6 ? 48 : 999;
+
+    do {
+      tries++;
+      if (lv === 1) {
+        var p1 = Math.random() < 0.5 ? ['int', 'frac'] : ['frac', 'int'];
+        terms = p1.map(function(t) { return t === 'int' ? makeInt(2, 9) : makeProperFrac(12); });
+      } else if (lv === 2) {
+        var p2 = Math.random() < 0.5 ? ['int', 'mixed'] : ['mixed', 'int'];
+        terms = p2.map(function(t) { return t === 'int' ? makeInt(2, 9) : makeMixed(4, 9); });
+      } else if (lv === 3) {
+        terms = [makeProperFrac(10), makeProperFrac(10)];
+      } else if (lv === 4) {
+        var p4 = Math.random() < 0.5 ? ['frac', 'mixed'] : ['mixed', 'frac'];
+        terms = p4.map(function(t) { return t === 'frac' ? makeProperFrac(10) : makeMixed(4, 9); });
+      } else if (lv === 5) {
+        terms = [makeMixed(3, 8), makeMixed(3, 8)];
+      } else if (lv === 6) {
+        terms = [makeProperFrac(9), makeProperFrac(9), makeProperFrac(9)];
+      } else {
+        var p7 = forcedPattern ? shuffle(forcedPattern) : pickLevel7Pattern();
+        terms = p7.map(function(t) {
+          if (t === 'int') return makeInt(2, 6);
+          if (t === 'frac') return makeProperFrac(8);
+          return makeMixed(3, 8);
+        });
+      }
+
+      productN = terms.reduce(function(acc, t) { return acc * t.n; }, 1);
+      productD = terms.reduce(function(acc, t) { return acc * t.d; }, 1);
+      var g = gcd(productN, productD);
+      var isReducible = g > 1;
+      var simpDen = productD / g;
+      if (isReducible === wantReduce && simpDen <= maxSimpDen) break;
+    } while (tries < 500);
+
+    var simp = simplify(productN, productD);
+    var hasMixed = terms.some(function(t) { return t.type === 'mixed'; });
+    return {terms: terms, n: simp.n, den: simp.d, hasMixed: hasMixed};
+  }
+
+  function buildRound(lv) {
+    var arr = [];
+    if (lv === 7) {
+      var basePatterns = [
+        ['frac', 'frac', 'mixed'], ['frac', 'frac', 'mixed'],
+        ['frac', 'mixed', 'mixed'], ['frac', 'mixed', 'mixed'],
+        ['mixed', 'mixed', 'mixed'], ['mixed', 'mixed', 'mixed'],
+        ['int', 'frac', 'mixed'], ['int', 'mixed', 'mixed'],
+        pickLevel7Pattern(), pickLevel7Pattern()
+      ];
+      shuffle(basePatterns).forEach(function(pat) { arr.push(makeQuestion(7, pat)); });
+    } else {
+      for (var i = 0; i < 10; i++) arr.push(makeQuestion(lv));
+    }
+    return arr;
+  }
+
+  function termToHTML(t) {
+    if (t.type === 'int') return integerHTML(t.n);
+    if (t.type === 'frac') return fracHTML(t.n, t.d);
+    return mixedHTML(t.whole, t.rem, t.d);
+  }
+
+  function showProblem(q) {
+    $('problem').innerHTML = q.terms.map(termToHTML).join('<span>×</span>');
+  }
+
+  function renderStep1(q) {
+    var box = $('step1Box');
+    box.classList.remove('hidden', 'done');
+    var mixedCount = q.terms.filter(function(t) { return t.type === 'mixed'; }).length;
+    $('step1Badge').textContent = mixedCount > 1
+      ? '步驟一：先將所有帶分數化為假分數'
+      : '步驟一：先將帶分數化為假分數';
+
+    var parts = q.terms.map(function(t, idx) {
+      if (t.type === 'int') return integerHTML(t.n);
+      if (t.type === 'frac') return fracHTML(t.n, t.d);
+      return '<div class="answerFraction">' +
+        '<input id="impNum_' + idx + '" type="text" inputmode="numeric" pattern="[0-9]*" aria-label="第' + (idx + 1) + '項假分數分子" placeholder="分子">' +
+        '<div class="answerFractionLine"></div>' +
+        '<input id="impDen_' + idx + '" type="text" inputmode="numeric" pattern="[0-9]*" aria-label="第' + (idx + 1) + '項假分數分母" placeholder="分母">' +
+        '</div>';
+    });
+
+    $('step1Expr').innerHTML = '<span class="eqSign">=</span>' + parts.join('<span>×</span>');
+
+    var inputs = $('step1Expr').querySelectorAll('input');
+    for (var i = 0; i < inputs.length; i++) {
+      (function(inp) {
+        inp.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter') { if (!answered) checkAnswer(); else nextQuestion(); }
+        });
+        inp.addEventListener('input', function() { inp.classList.remove('wrong'); });
+      })(inputs[i]);
+    }
+  }
+
+  function setFinalInputsDisabled(disabled) {
+    ['whole', 'num', 'den'].forEach(function(id) { $(id).disabled = disabled; });
+  }
+
+  function showView(id) {
+    ['home', 'quiz', 'finish'].forEach(function(x) {
+      $(x).classList.toggle('hidden', x !== id);
+    });
+  }
+
+  function startGame(lv) {
+    level = Number(lv) || 1;
+    questions = buildRound(level);
+    qIndex = 0;
+    correct = 0;
+    extra = 0;
+    wrongCount = 0;
+    showView('quiz');
+    $('levelName').textContent = LEVEL_META[level].name;
+    renderQuestion();
+    window.scrollTo(0, 0);
+  }
+
+  function renderQuestion() {
+    answered = false;
+    hadMistake = false;
+    var q = questions[qIndex];
+    showProblem(q);
+    $('qcount').textContent = '第 ' + (qIndex + 1) + ' 題／共 ' + questions.length + ' 題';
+    $('bar').style.width = (qIndex / questions.length * 100) + '%';
+    $('scoreTag').textContent = '答對 ' + correct + ' 題';
+    $('whole').value = '';
+    $('num').value = '';
+    $('den').value = '';
+    $('feedback').textContent = '';
+    $('feedback').className = 'feedback';
+    $('checkBtn').classList.remove('hidden');
+    $('nextBtn').classList.add('hidden');
+
+    if (LEVEL_META[level].needsStep && q.hasMixed) {
+      step = 1;
+      renderStep1(q);
+      $('finalAnswerArea').classList.add('hidden');
+      $('checkBtn').textContent = '確認假分數';
+      setFinalInputsDisabled(true);
+    } else {
+      step = 2;
+      $('step1Box').classList.add('hidden');
+      $('finalAnswerArea').classList.remove('hidden');
+      $('finalLabel').textContent = '請輸入最簡分數或帶分數答案';
+      $('checkBtn').textContent = '提交答案';
+      setFinalInputsDisabled(false);
+    }
+  }
+
+  function recordMistake(msgFirst, msgAgain) {
+    if (!hadMistake) {
+      hadMistake = true;
+      wrongCount++;
+      extra++;
+      questions.push(makeQuestion(level));
+      $('qcount').textContent = '第 ' + (qIndex + 1) + ' 題／共 ' + questions.length + ' 題';
+      $('bar').style.width = (qIndex / questions.length * 100) + '%';
+      $('feedback').textContent = msgFirst;
+    } else {
+      $('feedback').textContent = msgAgain;
+    }
+    $('feedback').className = 'feedback bad';
+  }
+
+  function isPosInt(val) {
+    return /^[1-9][0-9]*$/.test(val);
+  }
+
+  function checkStep1() {
+    var q = questions[qIndex];
+    var hasEmptyOrInvalid = false;
+    var allCorrect = true;
+
+    q.terms.forEach(function(t, idx) {
+      if (t.type !== 'mixed') return;
+      var nEl = $('impNum_' + idx), dEl = $('impDen_' + idx);
+      var nText = nEl.value.trim(), dText = dEl.value.trim();
+      if (!isPosInt(nText) || !isPosInt(dText)) {
+        hasEmptyOrInvalid = true;
+        return;
+      }
+      var n = parseInt(nText, 10), d = parseInt(dText, 10);
+      if (n !== t.n || d !== t.d) {
+        allCorrect = false;
+        if (n !== t.n) nEl.classList.add('wrong');
+        if (d !== t.d) dEl.classList.add('wrong');
+      } else {
+        nEl.classList.remove('wrong');
+        dEl.classList.remove('wrong');
+      }
+    });
+
+    if (hasEmptyOrInvalid) {
+      $('feedback').textContent = '請在所有假分數的分子與分母欄位填入正整數。';
+      $('feedback').className = 'feedback bad';
+      return;
+    }
+
+    if (allCorrect) {
+      step = 2;
+      var inputs = $('step1Expr').querySelectorAll('input');
+      for (var i = 0; i < inputs.length; i++) {
+        inputs[i].disabled = true;
+        inputs[i].classList.remove('wrong');
+      }
+      $('step1Box').classList.add('done');
+      $('step1Badge').textContent = '✓ 步驟一完成：已化為假分數';
+      $('finalAnswerArea').classList.remove('hidden');
+      $('finalLabel').textContent = '步驟二：請計算並輸入最簡分數或帶分數答案';
+      $('checkBtn').textContent = '提交答案';
+      setFinalInputsDisabled(false);
+      $('feedback').textContent = '✓ 假分數正確！請繼續算出最終答案。';
+      $('feedback').className = 'feedback good';
+    } else {
+      recordMistake(
+        '假分數不正確（提示：整數 × 分母 + 分子），請改正紅框處後再確認！（已於最後自動加一題練習）',
+        '假分數還是不對喔，請再算一次並改正！'
+      );
+    }
+  }
+
+  function parseAnswer() {
+    var wholeText = $('whole').value.trim();
+    var nText = $('num').value.trim();
+    var dText = $('den').value.trim();
+    if (wholeText !== '' && !/^[0-9]+$/.test(wholeText)) return null;
+    var w = wholeText === '' ? 0 : parseInt(wholeText, 10);
+    if (nText === '' && dText === '') return wholeText !== '' ? {n: w, d: 1} : null;
+    if (!isPosInt(nText) || !isPosInt(dText)) return null;
+    var n = parseInt(nText, 10), d = parseInt(dText, 10);
+    if (n >= d) return null;
+    return {n: w * d + n, d: d};
+  }
+
+  function checkAnswer() {
+    if (answered) return;
+    if (LEVEL_META[level].needsStep && step === 1) {
+      checkStep1();
+      return;
+    }
+    var ans = parseAnswer();
+    if (!ans) {
+      $('feedback').textContent = '請輸入有效的帶分數（分數部分須為真分數）或整數。';
+      $('feedback').className = 'feedback bad';
+      return;
+    }
+    var q = questions[qIndex], g = gcd(ans.n, ans.d);
+    if (g !== 1) {
+      $('feedback').textContent = '答案還未約至最簡，請再約簡後提交。';
+      $('feedback').className = 'feedback bad';
+      return;
+    }
+    if (ans.n === q.n && ans.d === q.den) {
+      answered = true;
+      setFinalInputsDisabled(true);
+      correct++;
+      $('feedback').textContent = hadMistake ? '✓ 改正成功！答對了！' : '✓ 答對了！做得好！';
+      $('feedback').className = 'feedback good';
+      $('scoreTag').textContent = '答對 ' + correct + ' 題';
+      $('bar').style.width = ((qIndex + 1) / questions.length * 100) + '%';
+      $('checkBtn').classList.add('hidden');
+      $('nextBtn').classList.remove('hidden');
+      $('nextBtn').textContent = qIndex === questions.length - 1 ? '完成本關' : '下一題';
+    } else {
+      recordMistake(
+        '答案不正確，請重新計算並改正後再提交！（已於最後自動加一題練習）',
+        '還是不對喔，請再仔細算一次並改正！'
+      );
+    }
+  }
+
+  function nextQuestion() {
+    if (!answered) return;
+    qIndex++;
+    if (qIndex >= questions.length) {
+      showView('finish');
+      $('finalScore').textContent = correct + ' / ' + questions.length;
+      $('finishText').textContent = '你完成了 ' + (questions.length - extra) + ' 題基本題及 ' + extra + ' 題加強練習。累計答錯 ' + wrongCount + ' 題並已全部改正，繼續練習會更熟練！';
+      window.scrollTo(0, 0);
+    } else {
+      renderQuestion();
+    }
+  }
+
+  // 事件委託：同時支援點擊與觸控
+  $('levelList').addEventListener('click', function(e) {
+    var target = e.target;
+    while (target && target !== this) {
+      if (target.hasAttribute('data-lv')) {
+        startGame(target.getAttribute('data-lv'));
+        return;
+      }
+      target = target.parentNode;
+    }
+  });
+
+  $('checkBtn').addEventListener('click', checkAnswer);
+  $('nextBtn').addEventListener('click', nextQuestion);
+  $('homeBtn').addEventListener('click', function() { showView('home'); });
+  $('chooseBtn').addEventListener('click', function() { showView('home'); });
+  $('againBtn').addEventListener('click', function() { startGame(level); });
+
+  ['whole', 'num', 'den'].forEach(function(id) {
+    $(id).addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') {
+        if (!answered) checkAnswer();
+        else nextQuestion();
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
